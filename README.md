@@ -1,77 +1,62 @@
-Forever - E-Commerce Clothing Store
+# Forever — E-commerce application
 
-"Forever" is a full-featured e-commerce website built using the MERN (MongoDB, Express, React, Node.js) stack. This project is a clothing store that offers a seamless shopping experience, complete with user authentication, order management, and a fully functional admin dashboard to manage products. Customers can easily browse, filter, and purchase items through a secure and integrated payment gateway.
+A full-stack clothing store project built with React, Node.js, Express and MongoDB. The application includes a customer storefront, an administrative interface and a backend API.
 
-Project live link for frontend: https://forever-frontend-x505.onrender.com/
-Project live link for admin page: https://forever-admin-iofl.onrender.com
+## Architecture
 
-Admin login Details: [ Email: admin@example.com ; password: admin123]
+```mermaid
+flowchart LR
+    A[Customer storefront - React] --> C[Express API]
+    B[Admin interface - React] --> C
+    C --> D[(MongoDB)]
+    C --> E[Cloudinary]
+    C --> F[Payment providers]
+```
 
-Note:
-- Please do not delete any products from admin page
-- Please wait 50 sec on the frontend page to load the backend because'm using a free version.
+## Project structure
 
-Features
+| Directory | Purpose |
+| --- | --- |
+| `frontend/` | Customer-facing React application |
+| `admin/` | Administrative React application |
+| `backend/` | Express API and database integration |
 
-User Features
-- Sign Up & Login: Users can create accounts or log in securely to make purchases.
-- Product Catalog: Browse through a wide selection of clothing items with detailed product pages.
-- Product Filtering: Filter products based on categories, size, color, and price.
-- Shopping Cart: Add items to the cart and proceed to checkout.
-- Order Management: View order history, track orders, and manage purchases.
-- Secure Payment Gateway: Pay securely through an integrated payment system.
+## Features
 
-Admin Features
-- Admin Dashboard: Manage the entire catalog of products, including adding, editing, and removing items.
-- Product Management: Upload new products with images, descriptions, and pricing.
-- Order Management: View customer orders and update their statuses (e.g., processing, shipped, delivered).
-- User Management: Manage user accounts and view customer details.
+- User authentication, product browsing and cart management
+- Order management and administrative product management
+- Payment integrations with Stripe and Razorpay
+- Image handling through Cloudinary
 
-Technologies Used
-- Frontend: React.js
-- Backend: Node.js, Express.js
-- Database: MongoDB (Mongoose for ORM)
-- Authentication: JWT (JSON Web Tokens) and bcrypt for secure password hashing.
-- Payment Gateway: Stripe API for secure online payments.
-- Deployment: Hosted on Render (both frontend and backend).
+## Technology stack
 
-Installation and Setup
+React, Vite, Node.js, Express, MongoDB, Mongoose, JWT, Cloudinary, Stripe and Razorpay.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/forever-clothing-store.git
-   ```
+## Local development
 
-2. Navigate into the project directory:
-   ```bash
-   cd forever-clothing-store
-   ```
+Install a compatible Node.js version and npm. Clone the repository:
 
-3. Install dependencies for both frontend and backend:
-   ```bash
-   npm install
-   cd client
-   npm install
-   ```
+```bash
+git clone https://github.com/HimanishKoyalkar/Forever.git
+cd Forever
+```
 
-4. Set up environment variables:
-   - Create a `.env` file in the root directory.
-   - Add the following keys:
-     ```
-     MONGO_URI=<your-mongo-db-connection-string>
-     JWT_SECRET=<your-jwt-secret>
-     STRIPE_SECRET_KEY=<your-stripe-secret-key>
-     ```
+Install dependencies in each application directory. Use separate terminals for the backend and both React applications.
 
-5. Start the application:
-   - Backend:
-     ```bash
-     npm run server
-     ```
-   - Frontend:
-     ```bash
-     cd client
-     npm start
-     ```
+| Directory | Install | Development command |
+| --- | --- | --- |
+| `backend` | `npm install` | `npm run server` |
+| `frontend` | `npm install` | `npm run dev` |
+| `admin` | `npm install` | `npm run dev` |
 
-6. The application will be available on `http://localhost:3000` for the frontend and `http://localhost:5000` for the backend.
+Configure local environment variables for MongoDB, authentication, Cloudinary, payments and API endpoints as required by the source code. Use dedicated development credentials and payment sandbox accounts. Never commit `.env` files or real secrets.
+
+The commands above match the package scripts. A full end-to-end local run has not been verified in this documentation update.
+
+## Security and deployment
+
+Administrative access is intended only for authorized operators. No shared admin credentials are provided. Previously published credentials should be treated as compromised and rotated before deployment is used again. Removing them from this README does not remove them from Git history.
+
+## Potential extension
+
+A future data engineering extension could ingest product and order events into a warehouse for revenue reporting, inventory analysis and data quality validation. This is a proposed enhancement, not an implemented pipeline.
